@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-010352-1B8C-UltimatePeriodicityOfGreedyStrictThreeSumfreeSequences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For seeds $f,g,h$, define $S_{f,g,h}=(s_n)_{n\\ge 1}$ by $s_1=f$, $s_2=g$ and $s_3=h$. For each $n\\ge 4$, let $s_n$ be the least integer greater than $s_{n-1}$ that cannot be written as $s_i+s_j+s_k$ for indices $1\\le i<j<k<n$.\n\nProve or disprove that for every such seed triple there are positive integers $N$ and $q$ such that, for every integer $x\\ge N$,\n$$\n(\\exists i\\ge 1,\\ s_i=x)\\quad\\Longleftrightarrow\\quad(\\exists i\\ge 1,\\ s_i=x+q).\n$$\nEquivalently, the characteristic sequence of the set of values of $S_{f,g,h}$ is ultimately periodic.",
+          "title": "Ultimate periodicity of greedy strict three-sumfree sequences",
+          "value": "Decide whether the set of values of the greedy strict three-sumfree sequence has an ultimately periodic characteristic sequence for every increasing triple of positive seeds."
+        },
+        "zh": {
+          "statement": "给定种子 $f,g,h$，定义 $S_{f,g,h}=(s_n)_{n\\ge 1}$，其中 $s_1=f$、$s_2=g$、$s_3=h$。对每个 $n\\ge 4$，令 $s_n$ 为大于 $s_{n-1}$ 且不能写成 $s_i+s_j+s_k$ 的最小整数，其中求和下标满足 $1\\le i<j<k<n$。\n\n证明或否证下列命题。对每组这样的种子，都存在正整数 $N$ 和 $q$，使得每个整数 $x\\ge N$ 都满足\n$$\n(\\exists i\\ge 1,\\ s_i=x)\\quad\\Longleftrightarrow\\quad(\\exists i\\ge 1,\\ s_i=x+q).\n$$\n等价地，$S_{f,g,h}$ 的取值集合的特征序列具有最终周期性。",
+          "title": "严格贪心三项无和序列的最终周期性",
+          "value": "确定对每组严格递增的正整数种子三元组，其严格贪心三项无和序列的取值集合的特征序列是否具有最终周期性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daan van Berkel",
+          "Wieb Bosma"
+        ],
+        "locator": "Section One, page three, Conjecture Five. Pages one and two define the greedy rule and ultimate periodicity.",
+        "path": "README.md",
+        "prior_credit": "Daan van Berkel and Wieb Bosma state the conjecture and label it folklore. The first proposer and the year of the first proposal are undocumented in the cited version.",
+        "revision": "508a753de7d9a2727e3fe3643f9babaa0b671545",
+        "sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e"
+      },
+      "state": "preparing",
+      "target_digest": "aae63e84e5ebd48e9c8f308cc9bb09512007f2a7358e7eba5b7eb6caaba03060"
+    }
+  }
 }
