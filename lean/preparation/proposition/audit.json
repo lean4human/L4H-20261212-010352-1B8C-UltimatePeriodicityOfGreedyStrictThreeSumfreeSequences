@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes first seed one and consecutive seeds, such as the triple one, two and three.",
+      "clause": "seed-domain",
+      "conclusion": "Every admissible seed triple is subjected to the same assertion of existence of a periodic greedy range.",
+      "definitions": "The bounds in the manuscript describe positive ordered integer seeds. Positive integers identify with positive natural numbers.",
+      "dependencies": "Section One initializes increasing positive integers, and the Lean hypotheses use standard natural-number order.",
+      "hypotheses": "The lower bound on the first seed and the two strict inequalities are exactly the three Lean antecedents.",
+      "nonvacuity": "There are admissible seed triples, and the hypotheses permit arbitrarily large seeds and gaps.",
+      "quantifiers": "The three seed variables are universally quantified before the sequence and the eventual period are chosen.",
+      "scope_and_credit": "Conjecture Five covers every such triple. Van Berkel and Bosma record the folklore assertion on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The third prescribed seed remains fixed even though the next term is chosen by the recurrence.",
+      "clause": "seed-values-and-increase",
+      "conclusion": "The witness has all three prescribed initial values and is strictly increasing throughout its infinite domain.",
+      "definitions": "One-based terms one, two and three correspond to Lean terms zero, one and two in the same order.",
+      "dependencies": "The identification of the two enumerations shifts only indices. It leaves all term values and their order intact.",
+      "hypotheses": "The seed inequalities give strict increase at the first two transitions, and the greedy rule requires it at every later step.",
+      "nonvacuity": "The prescribed seeds make a valid initial prefix, and the least admissible extensions preserve strict increase.",
+      "quantifiers": "An entire natural-valued sequence is selected for each admissible triple before its tail parameters are selected.",
+      "scope_and_credit": "The seed notation and the meaning of increasing are those of the paper on pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first updated Lean term is at index three and depends only on the prescribed three-term prefix.",
+      "clause": "least-next-term",
+      "conclusion": "IsLeast requires the chosen term to be admissible and at most every admissible candidate.",
+      "definitions": "The predicate defining the candidate set imposes a strict lower bound and excludes the forbidden earlier sums.",
+      "dependencies": "The minimum is taken in natural-number order. Any eligible integer in the manuscript is already positive.",
+      "hypotheses": "At step n the predecessor is term n plus two in Lean, and candidate values are strictly greater.",
+      "nonvacuity": "A candidate above three times the predecessor is admissible because all earlier summands are at most the predecessor.",
+      "quantifiers": "The recurrence is required for every natural step counter. Lean step zero represents manuscript term four.",
+      "scope_and_credit": "Page one supplies the greedy minimum rule for each term after the seeds, and Conjecture Five uses that very rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At step zero the only possible ordered indices are zero, one and two, which are exactly the seed indices.",
+      "clause": "distinct-earlier-sums",
+      "conclusion": "A candidate is excluded precisely when some triple of distinct earlier terms adds up to it.",
+      "definitions": "Strict increase identifies distinct indices with distinct values, and commutativity permits ordering any three chosen indices.",
+      "dependencies": "The sum uses natural-number addition and the reindexing preserves both the order and the values of all summands.",
+      "hypotheses": "The upper bound is exclusive at the new term. It includes the immediately preceding term among possible summands.",
+      "nonvacuity": "The forbidden triple sums form a finite set at each step, so exclusion still leaves admissible larger values.",
+      "quantifiers": "The negated existential ranges over any three natural indices satisfying the strict ordering and the earlier-index bound.",
+      "scope_and_credit": "The adjective strict in the authors’ introduction requires distinct earlier values, and the number of summands is three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing a cutoff of zero would be equivalent because a cutoff can always be increased to one.",
+      "clause": "tail-quantifiers",
+      "conclusion": "The same chosen shift works for every value at or above the chosen cutoff for that sequence.",
+      "definitions": "The cutoff is measured on values in the range, and the shift is an increment of those values.",
+      "dependencies": "The paper explains periodicity through the characteristic sequence. Its period is a positive translation in the value variable.",
+      "hypotheses": "The chosen cutoff and shift are strictly positive and the tested value may equal the cutoff.",
+      "nonvacuity": "The value tail is infinite and contains sequence values because the sequence is strictly increasing and unbounded.",
+      "quantifiers": "For each seed triple and its greedy sequence, a cutoff and a shift are selected before all tail values are tested.",
+      "scope_and_credit": "The quantifiers express the general qualitative conjecture of page three using the meaning from pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two membership witnesses may occur at different term indices. A unit shift is included among the possible positive shifts.",
+      "clause": "membership-equivalence",
+      "conclusion": "Both directions are required, which gives equality of successive characteristic values a period apart.",
+      "definitions": "Each existential expresses membership in the range by witnessing a term with the stated value.",
+      "dependencies": "The range description uses only equality and existential quantification. A larger positive multiple of a working shift also works.",
+      "hypotheses": "The equivalence is in the scope of the cutoff condition, and the translated value also falls in the tail since the shift is positive.",
+      "nonvacuity": "Strict increase supplies arbitrarily large range values, so eventual membership is a condition on a genuine infinite sequence.",
+      "quantifiers": "Each existential separately ranges over all sequence indices, and the equivalence holds for every value in the prescribed tail.",
+      "scope_and_credit": "Pages one and two define the appropriate characteristic sequence, and Conjecture Five asserts its eventual periodicity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d010f333347ddc85c02927fc8d72856f799904d520adb71c01d7f616b8c88df5",
+  "repository": "lean4human/L4H-20261212-010352-1B8C-UltimatePeriodicityOfGreedyStrictThreeSumfreeSequences",
+  "reviewer_operation": "site-review-luiurP_JItYw3GvL1pjxtTSa8Bdq1E2-rAB3jnfAF40",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages one and two fix increasing positive seeds, the least strictly larger entry avoiding sums of distinct earlier terms, and the meaning of characteristic periodicity. The six clauses exhaust those conditions and the universal assertion on page three. The index shift from one-based to zero-based preserves each predecessor and all earlier values. The positive cutoff and shift are chosen for each seed triple, and the two directions of range membership express equality of tail characteristic values. The authors state the unrestricted three-seed assertion as Conjecture Five and label it folklore.",
+  "source_digest": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e",
+  "target_id": "proposition"
+}

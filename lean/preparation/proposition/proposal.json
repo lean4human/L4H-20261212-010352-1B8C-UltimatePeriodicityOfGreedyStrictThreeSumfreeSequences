@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The seeds are arbitrary integers with $1\\le f<g<h$.",
+      "id": "seed-domain",
+      "lean_fragment": "∀ (f g h : ℕ), 0 < f → f < g → g < h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For seeds $f,g,h$, define $S_{f,g,h}=(s_n)_{n\\ge 1}$ by $s_1=f$, $s_2=g$ and $s_3=h$.",
+      "id": "seed-values-and-increase",
+      "lean_fragment": "∃ s : ℕ → ℕ,\n      s 0 = f ∧ s 1 = g ∧ s 2 = h ∧ StrictMono s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 4$, let $s_n$ be the least integer greater than $s_{n-1}$ that cannot be written as $s_i+s_j+s_k$ for indices $1\\le i<j<k<n$.",
+      "id": "least-next-term",
+      "lean_fragment": "(∀ n : ℕ,\n        IsLeast\n          {m : ℕ | s (n + 2) < m ∧\n            ¬ (∃ i j k : ℕ, i < j ∧ j < k ∧ k < n + 3 ∧\n              m = s i + s j + s k)}\n          (s (n + 3)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cannot be written as $s_i+s_j+s_k$ for indices $1\\le i<j<k<n$.",
+      "id": "distinct-earlier-sums",
+      "lean_fragment": "¬ (∃ i j k : ℕ, i < j ∧ j < k ∧ k < n + 3 ∧\n              m = s i + s j + s k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every such seed triple there are positive integers $N$ and $q$ such that, for every integer $x\\ge N$,",
+      "id": "tail-quantifiers",
+      "lean_fragment": "∃ N q : ℕ, 0 < N ∧ 0 < q ∧ ∀ x : ℕ, N ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\exists i\\ge 1,\\ s_i=x)\\quad\\Longleftrightarrow\\quad(\\exists i\\ge 1,\\ s_i=x+q).\n$$\nEquivalently, the characteristic sequence of the set of values of $S_{f,g,h}$ is ultimately periodic.",
+      "id": "membership-equivalence",
+      "lean_fragment": "((∃ i : ℕ, s i = x) ↔ (∃ i : ℕ, s i = x + q))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-508a753de7d9a2727e3fe3643f9babaa0b671545",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the three seeds and the least admissible next term. It states the conjecture as a positive translation preserving membership in the range in both directions at and above a cutoff.",
+      "credit": "Daan van Berkel and Wieb Bosma record Conjecture Five as folklore in the second version of their 2026 preprint. Their account leaves the first proposer and the year of first proposal undocumented.",
+      "motivation": "The greedy rule depends on sums drawn from a growing prefix. Conjecture Five asks whether the resulting membership pattern eventually repeats for every increasing triple of positive seeds.",
+      "statement": "For seeds $f,g,h$, define $S_{f,g,h}=(s_n)_{n\\ge 1}$ by $s_1=f$, $s_2=g$ and $s_3=h$. For each $n\\ge 4$, let $s_n$ be the least integer greater than $s_{n-1}$ that cannot be written as $s_i+s_j+s_k$ for indices $1\\le i<j<k<n$.\n\nProve or disprove that for every such seed triple there are positive integers $N$ and $q$ such that, for every integer $x\\ge N$,\n$$\n(\\exists i\\ge 1,\\ s_i=x)\\quad\\Longleftrightarrow\\quad(\\exists i\\ge 1,\\ s_i=x+q).\n$$\nEquivalently, the characteristic sequence of the set of values of $S_{f,g,h}$ is ultimately periodic.",
+      "title": "Ultimate periodicity of greedy strict three-sumfree sequences"
+    },
+    "zh": {
+      "contribution": "形式化固定前三项和每一步最小的合格后继项，并用在某个截点及其以上的正平移双向保持取值集合成员资格来陈述猜想。",
+      "credit": "Daan van Berkel 和 Wieb Bosma 在二〇二六年预印本第二版中将猜想五记为民间猜想。该版本未记载最早提出者及首次提出的年份。",
+      "motivation": "贪心规则逐步考察不断增长的前缀中的三项和。猜想五问每组严格递增的正整数种子是否都会产生最终重复的成员模式。",
+      "statement": "给定种子 $f,g,h$，定义 $S_{f,g,h}=(s_n)_{n\\ge 1}$，其中 $s_1=f$、$s_2=g$、$s_3=h$。对每个 $n\\ge 4$，令 $s_n$ 为大于 $s_{n-1}$ 且不能写成 $s_i+s_j+s_k$ 的最小整数，其中求和下标满足 $1\\le i<j<k<n$。\n\n证明或否证下列命题。对每组这样的种子，都存在正整数 $N$ 和 $q$，使得每个整数 $x\\ge N$ 都满足\n$$\n(\\exists i\\ge 1,\\ s_i=x)\\quad\\Longleftrightarrow\\quad(\\exists i\\ge 1,\\ s_i=x+q).\n$$\n等价地，$S_{f,g,h}$ 的取值集合的特征序列具有最终周期性。",
+      "title": "严格贪心三项无和序列的最终周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-010352-1B8C-UltimatePeriodicityOfGreedyStrictThreeSumfreeSequences",
+  "review_scope": {
+    "boundary_cases": "At the first greedy step the admissibility test can use just the three seeds, with the next candidate strictly above the third. Membership is checked at the cutoff itself, and a cutoff can always be raised to a positive value.",
+    "correspondence": {
+      "conclusion": "For every seed triple the increasing greedy sequence has a positive value cutoff and a positive shift such that inclusion of every sufficiently large value is equivalent to inclusion of its translate.",
+      "correspondence": "The manuscript uses one-based indices and the target uses zero-based indices. Subtracting one from each manuscript index preserves the seed positions, the predecessor and the ordered earlier indices. The two range witnesses are quantified independently.",
+      "definitions": "The first three terms are the seeds. Every later term is the least larger integer outside the sums of three distinct earlier values. Ultimate periodicity is periodicity of the characteristic sequence of the range after a finite prefix.",
+      "hypotheses": "The seed triple consists of arbitrary strictly increasing positive integers. The recurrence uses exactly three summands selected from the finite prefix before the next term.",
+      "reviewer": "site-review-luiurP_JItYw3GvL1pjxtTSa8Bdq1E2-rAB3jnfAF40",
+      "scope": "The target is the general three-seed conjecture and asserts existence of a period for each sequence. The separate boundary-family and exact-period claims appear in Conjecture Four. The introduction separately asks about all positive numbers of seeds.",
+      "source_statement": "Conjecture Five in Section One on page three of On t-sumfree sequences, version two, asserts ultimate periodicity for every greedy strict three-sumfree sequence. Pages one and two give the operative definitions."
+    },
+    "dependencies": "The frozen target imports Mathlib and uses standard natural numbers, strict monotonicity, least elements and logical connectives. The correspondence uses the definitions on pages one and two of the cited paper. No fixed partial-family result is needed for the formulation.",
+    "domains": "The target uses natural numbers for seeds, values, indices, cutoffs and shifts. The manuscript seed inequalities give positive seeds, and the predecessor and cutoff inequalities ensure that eligible integers and tested tail values are positive. Reindexing the sequence accounts for index zero.",
+    "nonvacuity": "Every greedy prefix has an admissible extension because a natural number above three times the largest prefix value exceeds the previous term and every forbidden sum. The natural-number minimum uniquely determines the extension. The periodicity assertion remains the conjectural obligation.",
+    "preparer": "site-publication-508a753de7d9a2727e3fe3643f9babaa0b671545",
+    "reviewer": "site-review-luiurP_JItYw3GvL1pjxtTSa8Bdq1E2-rAB3jnfAF40",
+    "source_sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e",
+    "target_digest": "aae63e84e5ebd48e9c8f308cc9bb09512007f2a7358e7eba5b7eb6caaba03060"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daan van Berkel",
+      "Wieb Bosma"
+    ],
+    "locator": "Section One, page three, Conjecture Five. Pages one and two define the greedy rule and ultimate periodicity.",
+    "path": "README.md",
+    "prior_credit": "Daan van Berkel and Wieb Bosma state the conjecture and label it folklore. The first proposer and the year of the first proposal are undocumented in the cited version.",
+    "revision": "508a753de7d9a2727e3fe3643f9babaa0b671545",
+    "sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e"
+  },
+  "source_digest": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e",
+  "sources": {
+    "README.md": {
+      "sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (f g h : ℕ), 0 < f → f < g → g < h →\n    ∃ s : ℕ → ℕ,\n      s 0 = f ∧ s 1 = g ∧ s 2 = h ∧ StrictMono s ∧\n      (∀ n : ℕ,\n        IsLeast\n          {m : ℕ | s (n + 2) < m ∧\n            ¬ (∃ i j k : ℕ, i < j ∧ j < k ∧ k < n + 3 ∧\n              m = s i + s j + s k)}\n          (s (n + 3))) ∧\n      ∃ N q : ℕ, 0 < N ∧ 0 < q ∧ ∀ x : ℕ, N ≤ x →\n        ((∃ i : ℕ, s i = x) ↔ (∃ i : ℕ, s i = x + q))\n",
+    "state": "preparing",
+    "target_digest": "aae63e84e5ebd48e9c8f308cc9bb09512007f2a7358e7eba5b7eb6caaba03060"
+  },
+  "target_id": "proposition"
+}
