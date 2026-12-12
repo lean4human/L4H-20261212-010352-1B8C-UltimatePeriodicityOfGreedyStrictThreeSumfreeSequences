@@ -24,6 +24,30 @@
           "value": "确定对每组严格递增的正整数种子三元组，其严格贪心三项无和序列的取值集合的特征序列是否具有最终周期性。"
         }
       },
+      "review": {
+        "boundary_cases": "At the first greedy step the admissibility test can use just the three seeds, with the next candidate strictly above the third. Membership is checked at the cutoff itself, and a cutoff can always be raised to a positive value.",
+        "correspondence": {
+          "conclusion": "For every seed triple the increasing greedy sequence has a positive value cutoff and a positive shift such that inclusion of every sufficiently large value is equivalent to inclusion of its translate.",
+          "correspondence": "The manuscript uses one-based indices and the target uses zero-based indices. Subtracting one from each manuscript index preserves the seed positions, the predecessor and the ordered earlier indices. The two range witnesses are quantified independently.",
+          "definitions": "The first three terms are the seeds. Every later term is the least larger integer outside the sums of three distinct earlier values. Ultimate periodicity is periodicity of the characteristic sequence of the range after a finite prefix.",
+          "hypotheses": "The seed triple consists of arbitrary strictly increasing positive integers. The recurrence uses exactly three summands selected from the finite prefix before the next term.",
+          "reviewer": "site-review-luiurP_JItYw3GvL1pjxtTSa8Bdq1E2-rAB3jnfAF40",
+          "scope": "The target is the general three-seed conjecture and asserts existence of a period for each sequence. The separate boundary-family and exact-period claims appear in Conjecture Four. The introduction separately asks about all positive numbers of seeds.",
+          "source_statement": "Conjecture Five in Section One on page three of On t-sumfree sequences, version two, asserts ultimate periodicity for every greedy strict three-sumfree sequence. Pages one and two give the operative definitions."
+        },
+        "dependencies": "The frozen target imports Mathlib and uses standard natural numbers, strict monotonicity, least elements and logical connectives. The correspondence uses the definitions on pages one and two of the cited paper. No fixed partial-family result is needed for the formulation.",
+        "domains": "The target uses natural numbers for seeds, values, indices, cutoffs and shifts. The manuscript seed inequalities give positive seeds, and the predecessor and cutoff inequalities ensure that eligible integers and tested tail values are positive. Reindexing the sequence accounts for index zero.",
+        "evidence": {
+          "audit_sha256": "ad2cbd2185b0ba3ca2b7c6e920f365d930ff213c53bd35aae0102c5825381a00",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d010f333347ddc85c02927fc8d72856f799904d520adb71c01d7f616b8c88df5"
+        },
+        "nonvacuity": "Every greedy prefix has an admissible extension because a natural number above three times the largest prefix value exceeds the previous term and every forbidden sum. The natural-number minimum uniquely determines the extension. The periodicity assertion remains the conjectural obligation.",
+        "preparer": "site-publication-508a753de7d9a2727e3fe3643f9babaa0b671545",
+        "reviewer": "site-review-luiurP_JItYw3GvL1pjxtTSa8Bdq1E2-rAB3jnfAF40",
+        "source_sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e",
+        "target_digest": "aae63e84e5ebd48e9c8f308cc9bb09512007f2a7358e7eba5b7eb6caaba03060"
+      },
       "source": {
         "authors": [
           "Daan van Berkel",
@@ -35,7 +59,7 @@
         "revision": "508a753de7d9a2727e3fe3643f9babaa0b671545",
         "sha256": "37ef019a0ec018fbb4cb9a7e5c7934b01fe608b2bc864fcf9c1ec3d16fb6892e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aae63e84e5ebd48e9c8f308cc9bb09512007f2a7358e7eba5b7eb6caaba03060"
     }
   }
